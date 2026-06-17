@@ -1,0 +1,38 @@
+## Build results
+[Dd]ebug/
+[Rr]elease/
+bin/
+obj/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## IDE
+.vs/
+.idea/
+*.swp
+*~
+
+## NuGet
+*.nupkg
+**/packages/*
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## ASP.NET
+appsettings.*.local.json
+secrets.json
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Logs
+*.log
+
+## Docker
+docker-data/

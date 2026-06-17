@@ -1,0 +1,72 @@
+@model HelpDeskMvc.ViewModels.TicketFilterViewModel
+@{
+    ViewData["Title"] = "Tickets";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Tickets</h1>
+    <a asp-action="Create" class="btn btn-primary">Novo ticket</a>
+</div>
+
+<form method="get" class="row g-3 mb-4 p-3 bg-light rounded" id="filterForm">
+    <div class="col-md-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select" asp-items="ViewBag.StatusList"></select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Prioridade</label>
+        <select name="priority" class="form-select" asp-items="ViewBag.PriorityList"></select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Buscar</label>
+        <input type="text" name="search" class="form-control" value="@Model.Search" placeholder="Título ou descrição..." />
+    </div>
+    <div class="col-md-2 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-secondary w-100">Filtrar</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Título</th>
+                <th>Status</th>
+                <th>Prioridade</th>
+                <th>Criado em</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model.Tickets)
+            {
+                <tr>
+                    <td>@ticket.Id</td>
+                    <td>@ticket.Title</td>
+                    <td><span class="badge bg-status-@ticket.Status.ToString().ToLower()">@ticket.Status</span></td>
+                    <td><span class="badge bg-priority-@ticket.Priority.ToString().ToLower()">@ticket.Priority</span></td>
+                    <td>@ticket.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-info">Detalhes</a>
+                        <a asp-action="Edit" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Tickets.Any())
+{
+    <div class="alert alert-info">Nenhum ticket encontrado com os filtros selecionados.</div>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('#filterForm select').forEach(el => {
+            el.addEventListener('change', () => document.getElementById('filterForm').submit());
+        });
+    </script>
+}

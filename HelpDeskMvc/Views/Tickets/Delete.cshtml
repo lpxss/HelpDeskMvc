@@ -1,0 +1,24 @@
+@model HelpDeskMvc.Models.Ticket
+@{
+    ViewData["Title"] = "Excluir ticket";
+}
+
+<h1 class="text-danger">Excluir ticket</h1>
+<p>Tem certeza que deseja excluir este ticket?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Título</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">@Model.Status</dd>
+
+    <dt class="col-sm-3">Prioridade</dt>
+    <dd class="col-sm-9">@Model.Priority</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

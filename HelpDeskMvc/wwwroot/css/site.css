@@ -1,0 +1,35 @@
+:root {
+    --bs-primary: #0d6efd;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.bg-status-aberto { background-color: #0d6efd !important; }
+.bg-status-emandamento { background-color: #ffc107 !important; color: #000 !important; }
+.bg-status-resolvido { background-color: #198754 !important; }
+.bg-status-fechado { background-color: #6c757d !important; }
+
+.bg-priority-baixa { background-color: #6c757d !important; }
+.bg-priority-media { background-color: #0dcaf0 !important; color: #000 !important; }
+.bg-priority-alta { background-color: #fd7e14 !important; }
+.bg-priority-critica { background-color: #dc3545 !important; }
+
+.table th {
+    font-weight: 600;
+}
+
+.card {
+    transition: transform 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}

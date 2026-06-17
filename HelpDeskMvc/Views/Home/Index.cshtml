@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-5 fw-bold">Sistema de Help Desk</h1>
+    <p class="lead text-muted">Gerencie chamados de suporte com ASP.NET Core MVC e PostgreSQL</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+                <h2 class="display-6 text-primary">@ViewBag.TotalTickets</h2>
+                <p class="card-text">Total de tickets</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+                <h2 class="display-6 text-warning">@ViewBag.OpenTickets</h2>
+                <p class="card-text">Tickets abertos</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+                <h2 class="display-6 text-danger">@ViewBag.HighPriority</h2>
+                <p class="card-text">Alta prioridade</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="text-center">
+        <a asp-controller="Tickets" asp-action="Index" class="btn btn-primary btn-lg me-2">Ver tickets</a>
+        <a asp-controller="Tickets" asp-action="Create" class="btn btn-outline-primary btn-lg">Novo ticket</a>
+    </div>
+}
+else
+{
+    <div class="text-center">
+        <p>Faça login para gerenciar os chamados.</p>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">Entrar</a>
+    </div>
+}
+
+<div class="mt-5">
+    <h3>API REST</h3>
+    <p class="text-muted">Teste o endpoint público de listagem:</p>
+    <pre class="bg-light p-3 rounded"><code>GET /api/tickets</code></pre>
+    <button id="btnLoadApi" class="btn btn-secondary">Carregar via fetch</button>
+    <pre id="apiResult" class="bg-dark text-light p-3 rounded mt-3 d-none"></pre>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('btnLoadApi')?.addEventListener('click', async () => {
+            const result = document.getElementById('apiResult');
+            result.classList.remove('d-none');
+            result.textContent = 'Carregando...';
+            try {
+                const response = await fetch('/api/tickets');
+                const data = await response.json();
+                result.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                result.textContent = 'Erro: ' + err.message;
+            }
+        });
+    </script>
+}
